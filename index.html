@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaurav Mathur — Technical Architect</title>
+    <meta name="description"
+        content="MIT-certified Technical Architect & IEEE Senior Member with 22+ years of experience building deterministic systems, cloud platforms, and enterprise AI." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Blueprint Grid */
+        .blueprint-grid {
+            background-size: 32px 32px;
+            background-image: radial-gradient(circle, rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+        }
+
+        .dark .blueprint-grid {
+            background-image: radial-gradient(circle, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+        }
+
+        /* Ambient Floating Glow Orbs */
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            50% {
+                transform: translate(20px, -18px) scale(1.06);
+            }
+        }
+
+        .orb-1 {
+            animation: floatSlow 10s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            animation: floatSlow 13s ease-in-out infinite reverse;
+        }
+
+        /* Animated SVG Data Flow */
+        @keyframes flowDash {
+            to {
+                stroke-dashoffset: -28;
+            }
+        }
+
+        .flow-line {
+            stroke-dasharray: 6 8;
+            animation: flowDash 1.4s linear infinite;
+        }
+
+        @keyframes pulseRing {
+
+            0%,
+            100% {
+                opacity: 0.35;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.85;
+                transform: scale(1.04);
+            }
+        }
+
+        .pulse-box {
+            animation: pulseRing 2.8s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Lift & Glow */
+        .card-glow {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px -15px rgba(37, 99, 235, 0.22);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Navigation -->
+    <header
+        class="sticky top-0 z-50 backdrop-blur-xl bg-slate-50/80 dark:bg-[#070B14]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-600 dark:bg-blue-400"></span>
+                </span>
+                Gaurav Mathur
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#work" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Work</a>
+                <a href="#writing" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Writing</a>
+                <a href="#credentials" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Credentials</a>
+                <a href="https://blogs.unavoidablejourney.com" target="_blank" rel="noopener"
+                    class="px-3.5 py-1.5 rounded-full bg-blue-600/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/20 hover:bg-blue-600 hover:text-white transition flex items-center gap-1">
+                    Blog <span>↗</span>
+                </a>
+            </nav>
+
+            <button id="themeToggle" aria-label="Toggle Light/Dark Mode"
+                class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition text-xs font-mono flex items-center gap-1.5">
+                <span id="themeIcon">☀️</span>
+                <span id="themeLabel" class="hidden sm:inline">Light</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden blueprint-grid border-b border-slate-200 dark:border-slate-800/80">
+        <!-- Ambient Glows -->
+        <div
+            class="orb-1 pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/15 dark:bg-blue-600/20 blur-3xl">
+        </div>
+        <div
+            class="orb-2 pointer-events-none absolute top-32 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 dark:bg-emerald-500/15 blur-3xl">
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-6 py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Column: Intro -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-4 mb-6">
+                        <!-- Profile Photo Slot: Replace this div with <img src="photo.jpg" class="w-14 h-14 rounded-2xl object-cover border-2 border-blue-500/40 shadow-lg" alt="Gaurav Mathur" /> -->
+                        <img src="GauravPic.JPG" alt="Gaurav Mathur"
+                            class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-blue-500/40 shadow-lg shadow-blue-600/20 ring-2 ring-slate-200 dark:ring-slate-800" />
+
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-mono">
+                                MIT-Certified Architect • IEEE Senior Member
+                            </div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">22+ Years • India
+                                &amp; US Enterprise Delivery</div>
+                        </div>
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                        First-principles architecture.<br />
+                        <span
+                            class="bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 dark:from-blue-400 dark:via-cyan-300 dark:to-emerald-400 bg-clip-text text-transparent">
+                            Deterministic systems
+                        </span>
+                        in a probabilistic world.
+                    </h1>
+
+                    <p class="mt-6 text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                        I’m <strong>Gaurav Mathur</strong>—a hands-on Technical Architect solving complex engineering
+                        problems across enterprise cloud, applied AI, and consumer ecosystems. My rule is simple: strip
+                        away the jargon, master the fundamentals, and build systems that don’t break.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3.5">
+                        <a href="https://blogs.unavoidablejourney.com" target="_blank" rel="noopener"
+                            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition flex items-center gap-2">
+                            Read My Writing <span>↗</span>
+                        </a>
+                        <a href="#work"
+                            class="px-5 py-3 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">
+                            Explore Selected Work ↓
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Animated Live Architecture Diagram -->
+                <div class="lg:col-span-5">
+                    <div
+                        class="relative p-6 rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl shadow-blue-950/10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Live
+                                Principle // Predictable Buckets</span>
+                            <span
+                                class="flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Active
+                            </span>
+                        </div>
+
+                        <!-- Interactive Animated SVG Pipeline -->
+                        <svg viewBox="0 0 380 270" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Animated Flow Lines -->
+                            <path d="M 190 66 L 190 98" stroke="#3B82F6" stroke-width="2.5" class="flow-line" />
+                            <path d="M 190 168 L 190 200" stroke="#10B981" stroke-width="2.5" class="flow-line" />
+                            <!-- Validation Feedback Loop Arc -->
+                            <path d="M 295 133 C 345 133, 345 182, 295 182" stroke="#F59E0B" stroke-width="2"
+                                class="flow-line" />
+                            <text x="348" y="161" fill="#F59E0B" font-size="9" font-family="JetBrains Mono"
+                                text-anchor="middle" transform="rotate(90 348 161)">VERIFY</text>
+
+                            <!-- Node 1: Chaotic Input -->
+                            <rect x="45" y="10" width="290" height="56" rx="12"
+                                class="fill-slate-100 dark:fill-slate-800/90 stroke-slate-300 dark:stroke-slate-700"
+                                stroke-width="1.5" />
+                            <circle cx="72" cy="38" r="10" fill="#EF4444" fill-opacity="0.18" />
+                            <circle cx="72" cy="38" r="4" fill="#EF4444" />
+                            <text x="94" y="34" class="fill-slate-900 dark:fill-white" font-size="12" font-weight="600"
+                                font-family="Inter">Chaotic Human Input</text>
+                            <text x="94" y="51" class="fill-slate-500 dark:fill-slate-400" font-size="10"
+                                font-family="JetBrains Mono">Voice, messy text, edge cases</text>
+
+                            <!-- Node 2: AI Normalization Layer -->
+                            <rect x="45" y="98" width="250" height="70" rx="12"
+                                class="fill-blue-50 dark:fill-blue-950/70 stroke-blue-400 dark:stroke-blue-500 pulse-box"
+                                stroke-width="1.5" />
+                            <circle cx="72" cy="133" r="10" fill="#3B82F6" fill-opacity="0.2" />
+                            <circle cx="72" cy="133" r="4" fill="#3B82F6" />
+                            <text x="94" y="128" class="fill-blue-800 dark:fill-blue-200" font-size="12"
+                                font-weight="700" font-family="Inter">AI Normalization Layer</text>
+                            <text x="94" y="146" class="fill-blue-600 dark:fill-blue-400" font-size="10"
+                                font-family="JetBrains Mono">RAG • Guardrails • Intent</text>
+
+                            <!-- Node 3: Deterministic Core -->
+                            <rect x="45" y="200" width="290" height="58" rx="12"
+                                class="fill-emerald-50 dark:fill-emerald-950/60 stroke-emerald-400 dark:stroke-emerald-500"
+                                stroke-width="1.5" />
+                            <circle cx="72" cy="229" r="10" fill="#10B981" fill-opacity="0.2" />
+                            <circle cx="72" cy="229" r="4" fill="#10B981" />
+                            <text x="94" y="225" class="fill-emerald-800 dark:fill-emerald-200" font-size="12"
+                                font-weight="700" font-family="Inter">Deterministic Core Engine</text>
+                            <text x="94" y="242" class="fill-emerald-600 dark:fill-emerald-400" font-size="10"
+                                font-family="JetBrains Mono">Predictable, auditable execution</text>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Animated Proof Bar -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div
+                    class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white"><span class="counter"
+                            data-target="22">0</span>+</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Years Enterprise
+                        Architecture</div>
+                </div>
+                <div
+                    class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white"><span class="counter"
+                            data-target="100">0</span>+</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Mobile Apps Shipped</div>
+                </div>
+                <div
+                    class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white">~<span class="counter"
+                            data-target="200">0</span></div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Voice Skills Built</div>
+                </div>
+                <div
+                    class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div
+                        class="text-3xl font-extrabold bg-gradient-to-r from-blue-600 to-emerald-500 dark:from-blue-400 dark:to-emerald-400 bg-clip-text text-transparent">
+                        SMIEEE</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">IEEE Senior &amp;
+                        MIT-Certified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="max-w-6xl mx-auto px-6 py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+            <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400">Selected Work
+                </div>
+                <h2 class="text-3xl font-bold mt-1">Systems Built &amp; Shipped</h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="projectFilters">
+                <button data-filter="all"
+                    class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition">All</button>
+                <button data-filter="enterprise"
+                    class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Enterprise
+                    AI &amp; Cloud</button>
+                <button data-filter="indie"
+                    class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Independent
+                    &amp; Voice</button>
+                <button data-filter="lab"
+                    class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Now
+                    &amp; Next</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid">
+
+            <!-- Card 1 -->
+            <article data-category="enterprise"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <!-- Visual Banner -->
+                    <div
+                        class="h-28 bg-gradient-to-br from-blue-600/15 via-indigo-500/10 to-transparent dark:from-blue-600/25 dark:via-indigo-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-blue-600/15 text-blue-700 dark:text-blue-300 font-semibold">Enterprise
+                            AI</span>
+                        <svg class="w-12 h-12 text-blue-600/70 dark:text-blue-400/80" viewBox="0 0 48 48" fill="none"
+                            stroke="currentColor" stroke-width="1.75">
+                            <circle cx="12" cy="24" r="4" />
+                            <circle cx="36" cy="14" r="4" />
+                            <circle cx="36" cy="34" r="4" />
+                            <circle cx="24" cy="24" r="5" />
+                            <path d="M16 24h3m10-2 4-5m-4 9 4 5" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-slate-400 mb-1">Global Insurance</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Enterprise Legal &amp; Brand AI
+                            Agents</h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Architected production RAG and Agentic AI workflows for automated policy validation,
+                            compliance grounding, and brand-aligned content generation with full observability and zero
+                            hard-coded secrets.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">RAG</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Agentic AI</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Azure OpenAI</span>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-category="enterprise"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="h-28 bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-transparent dark:from-cyan-500/20 dark:via-blue-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-cyan-600/15 text-cyan-700 dark:text-cyan-300 font-semibold">Cloud
+                            Architecture</span>
+                        <svg class="w-12 h-12 text-cyan-600/70 dark:text-cyan-400/80" viewBox="0 0 48 48" fill="none"
+                            stroke="currentColor" stroke-width="1.75">
+                            <path d="M14 34h21a8 8 0 0 0 1-15.9A11 11 0 0 0 15 16a7 7 0 0 0-1 18Z" />
+                            <path d="M20 34v6m8-6v6" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-slate-400 mb-1">US &amp; Global Enterprises</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cloud Modernization &amp; DevSecOps
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Led Hub &amp; Spoke cloud migrations, serverless pipelines, plug-and-play legacy bridges,
+                            and SSO security governance across global reinsurance, financial, and industrial
+                            organizations.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Hub &amp; Spoke</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Multi-Cloud</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">DevSecOps</span>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-category="enterprise"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="h-28 bg-gradient-to-br from-teal-500/15 via-emerald-500/10 to-transparent dark:from-teal-500/20 dark:via-emerald-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-teal-600/15 text-teal-700 dark:text-teal-300 font-semibold">Specialized
+                            Systems</span>
+                        <svg class="w-12 h-12 text-teal-600/70 dark:text-teal-400/80" viewBox="0 0 48 48" fill="none"
+                            stroke="currentColor" stroke-width="1.75">
+                            <path d="M24 8 38 16v16l-14 8-14-8V16l14-8Z" />
+                            <path d="M24 24v16m0-16 14-8M24 24 10 16" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-slate-400 mb-1">Healthcare &amp; Industry</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Medical Imaging &amp; 3D
+                            Manufacturing</h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Engineered cross-platform 2D/3D MRI visualization servers (RDVA) and end-to-end Smart
+                            Manufacturing &amp; 3D Printing platforms with automated printability analysis and live
+                            streaming.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">3D Rendering</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Cross-Platform</span>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-category="indie"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="h-28 bg-gradient-to-br from-purple-500/15 via-fuchsia-500/10 to-transparent dark:from-purple-500/25 dark:via-fuchsia-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-purple-600/15 text-purple-700 dark:text-purple-300 font-semibold">Voice
+                            &amp; Early AI</span>
+                        <svg class="w-12 h-12 text-purple-600/70 dark:text-purple-400/80" viewBox="0 0 48 48"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M12 24v0m6-7v14m6-12v24m6-18v12m6-7v2" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-slate-400 mb-1">Alexa Awards Finalist</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Eyes for Voice &amp; Alpha Bot</h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Built <em>Eyes for Voice</em> (Alexa Awards Finalist) alongside ~200 published voice skills.
+                            Pioneered <em>Alpha Bot</em>—a custom multi-bot framework—a decade ago before mainstream
+                            agent adoption.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex items-center justify-between">
+                    <span
+                        class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">~200
+                        Skills</span>
+                    <a href="https://youtube.com/playlist?list=PLODBaiXeInRpsvCAACQnVze2afrYLse5X" target="_blank"
+                        rel="noopener" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                        Watch Demo ↗
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-category="indie"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="h-28 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-transparent dark:from-amber-500/20 dark:via-orange-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-600/15 text-amber-700 dark:text-amber-300 font-semibold">Independent
+                            Products</span>
+                        <svg class="w-12 h-12 text-amber-600/70 dark:text-amber-400/80" viewBox="0 0 48 48" fill="none"
+                            stroke="currentColor" stroke-width="1.75">
+                            <rect x="10" y="10" width="12" height="12" rx="3" />
+                            <rect x="26" y="10" width="12" height="12" rx="3" />
+                            <rect x="10" y="26" width="12" height="12" rx="3" />
+                            <rect x="26" y="26" width="12" height="12" rx="3" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-slate-400 mb-1">100+ Shipped</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Boolean Algebra &amp; 100+ Apps
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Engineered an interactive K-Map solver &amp; circuit plotter, pre-Postman API/WCF testing
+                            tools, and 100+ consumer apps across iOS, Android, Windows, and Nokia ecosystems.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex items-center justify-between">
+                    <span
+                        class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Flutter
+                        • Mobile</span>
+                    <a href="https://appgrate.net" target="_blank" rel="noopener"
+                        class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                        Appgrate Lab ↗
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-category="lab"
+                class="project-card card-glow reveal rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="h-28 bg-gradient-to-br from-emerald-500/15 via-green-500/10 to-transparent dark:from-emerald-500/25 dark:via-green-900/20 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+                        <span
+                            class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 font-semibold">Now
+                            &amp; Next</span>
+                        <svg class="w-12 h-12 text-emerald-600/70 dark:text-emerald-400/80" viewBox="0 0 48 48"
+                            fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M18 14 8 24l10 10m12-20 10 10-10 10M27 12l-6 24" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-1">In Progress</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Your Companion &amp; AI Guardrails
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Building <em>Your Companion</em> alongside hands-on experiments in MCP servers, agentic
+                            workflows, and validation loops—turning probabilistic AI into software you can actually
+                            trust in production.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">MCP Servers</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Agentic Workflows</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">AI Guardrails</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Structured Outputs</span>
+                </div>
+
+        </div>
+        <div class="px-6 pb-6 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">MCP Servers</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">AI Governance</span>
+        </div>
+        </article>
+
+        </div>
+    </section>
+
+    <!-- Featured Writing -->
+    <section id="writing"
+        class="bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-6 py-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+                <div>
+                    <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400">Featured
+                        Writing</div>
+                    <h2 class="text-3xl font-bold mt-1">De-Jargonizing Enterprise AI</h2>
+                </div>
+                <a href="https://blogs.unavoidablejourney.com" target="_blank" rel="noopener"
+                    class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                    View all articles on my blog ↗
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Essay 1 -->
+                <a href="https://blogs.unavoidablejourney.com/2026/09/enterprise-ai-and-predictable-buckets.html"
+                    target="_blank" rel="noopener"
+                    class="group card-glow reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 font-mono text-sm font-bold">
+                            01</div>
+                        <h3
+                            class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                            Enterprise AI and the Predictable Buckets
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Why AI isn’t magic—it’s a normalization layer that filters chaotic human input into
+                            predictable buckets for your deterministic backend.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        Read essay <span>↗</span>
+                    </div>
+                </a>
+
+                <!-- Essay 2 -->
+                <a href="https://blogs.unavoidablejourney.com/2026/10/the-5-iteration-trap-why-enterprises.html"
+                    target="_blank" rel="noopener"
+                    class="group card-glow reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5 font-mono text-sm font-bold">
+                            02</div>
+                        <h3
+                            class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                            The 5-Iteration Trap
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            How unchecked LLM prompting quietly turns enterprise codebases into un-debuggable black
+                            boxes filled with silent logical bugs.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        Read essay <span>↗</span>
+                    </div>
+                </a>
+
+                <!-- Essay 3 -->
+                <a href="https://blogs.unavoidablejourney.com/2026/10/the-aircraft-wheel-dilemma-why-ai-is.html"
+                    target="_blank" rel="noopener"
+                    class="group card-glow reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 font-mono text-sm font-bold">
+                            03</div>
+                        <h3
+                            class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                            The Aircraft Wheel Dilemma
+                        </h3>
+                        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Why context-blind AI proposals derail technical reviews and burn engineering cycles between
+                            leadership and architects.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        Read essay <span>↗</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credentials & Recognition -->
+    <section id="credentials" class="max-w-6xl mx-auto px-6 py-24">
+        <div class="reveal">
+            <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400">Track Record</div>
+            <h2 class="text-3xl font-bold mt-1 mb-10">Credentials &amp; Recognition</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+                class="reveal p-7 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Certifications &amp; Memberships
+                </h3>
+                <ul class="space-y-3.5 text-sm text-slate-600 dark:text-slate-300">
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">IEEE Senior Member (SMIEEE)</strong></span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">Peer-Reviewed</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">MIT</strong> Application Designer &amp;
+                            Developer</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Certified</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">IASA</strong> Certified IT Architect –
+                            Foundation</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">CITA-F</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">Microsoft Certified:</strong> DevOps
+                            Engineer Expert</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Cloud</span>
+                    </li>
+                    <li class="flex justify-between items-center gap-4">
+                        <span><strong class="text-slate-900 dark:text-white">MAPA</strong> Azure Champ</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Architecture</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div
+                class="reveal p-7 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Industry Recognition
+                </h3>
+                <ul class="space-y-3.5 text-sm text-slate-600 dark:text-slate-300">
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">VoiceFirst.FM Alexa Awards</strong> —
+                            Finalist</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Eyes
+                            for Voice</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">Intel RealSense Challenge</strong> —
+                            Hardware Award</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Intel
+                            NUC</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">Microsoft Azure Rider</strong> — Notable
+                            Solution</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Device
+                            Award</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <span><strong class="text-slate-900 dark:text-white">Amazon &amp; Google</strong> Developer
+                            Programs</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Voice
+                            &amp; Apps</span>
+                    </li>
+                    <li class="flex justify-between items-center gap-4">
+                        <span><strong class="text-slate-900 dark:text-white">Enterprise Innovation</strong> — Reusable
+                            Assets &amp; Bots</span>
+                        <span
+                            class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Multiple
+                            Wins</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Off the Clock -->
+    <section class="max-w-6xl mx-auto px-6 pb-20">
+        <div
+            class="reveal p-7 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-xs">
+                    <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400">Off the
+                        Clock</div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1">Beyond the Architecture</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                        When I’m not untangling enterprise systems, I like staying active, curious, and hands-on.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+                    <div
+                        class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="text-lg mb-1.5">🎾</div>
+                        <div class="text-sm font-semibold text-slate-900 dark:text-white">Tennis</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">On the court whenever I’m away from
+                            the keyboard.</p>
+                    </div>
+
+                    <div
+                        class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="text-lg mb-1.5">✉️</div>
+                        <div class="text-sm font-semibold text-slate-900 dark:text-white">Stamp Collecting</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A longtime philatelist—collecting
+                            tiny pieces of history.</p>
+                    </div>
+
+                    <div
+                        class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="text-lg mb-1.5">🛠️</div>
+                        <div class="text-sm font-semibold text-slate-900 dark:text-white">DIY Hobbyist</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fixing, tinkering, and building
+                            things from scratch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#050810]">
+        <div
+            class="max-w-6xl mx-auto px-6 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="max-w-md">
+                <div class="font-bold text-slate-900 dark:text-white">Gaurav Mathur</div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    Open to architecture advisory, technical writing collaborations, and conversations with people who
+                    care about how systems actually work under the hood.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+                <a href="https://blogs.unavoidablejourney.com" target="_blank" rel="noopener"
+                    class="text-slate-600 dark:text-slate-300 hover:text-blue-500">Blog</a>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <a href="https://www.linkedin.com/in/gmathur" target="_blank"
+                     class="text-slate-600 dark:text-slate-300 hover:text-blue-500">LinkedIn</a>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <a href="https://github.com/AppGrate" target="_blank"
+                     class="text-slate-600 dark:text-slate-300 hover:text-blue-500">GitHub</a>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <a href="mailto:gaurav.mathur@hotmail.com"
+                    class="text-blue-600 dark:text-blue-400 hover:underline">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactivity: Theme Toggle, Project Filter, Scroll Reveal & Counters -->
+    <script>
+        // 1. Theme Toggle
+        const html = document.documentElement;
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function updateThemeUI(isDark) {
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+        if (localStorage.theme === 'light') {
+            html.classList.remove('dark');
+            updateThemeUI(false);
+        } else {
+            html.classList.add('dark');
+            updateThemeUI(true);
+        }
+        toggleBtn.addEventListener('click', () => {
+            const isDark = html.classList.toggle('dark');
+            localStorage.theme = isDark ? 'dark' : 'light';
+            updateThemeUI(isDark);
+        });
+
+        // 2. Project Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.project-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-200/70', 'dark:bg-slate-800/80', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-200/70', 'dark:bg-slate-800/80', 'text-slate-700', 'dark:text-slate-300');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+
+                cards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // 3. Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Animated Stat Counters
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 1200;
+            const startTime = performance.now();
+            function updateCount(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(eased * target);
+                if (progress < 1) requestAnimationFrame(updateCount);
+                else counter.textContent = target;
+            }
+            requestAnimationFrame(updateCount);
+        });
+    </script>
+</body>
+
+</html>
