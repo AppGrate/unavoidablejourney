@@ -85,23 +85,12 @@
             animation: flowDash 1.4s linear infinite;
         }
 
-        @keyframes pulseRing {
+@keyframes pulseRing {
+  0%, 100% { stroke-opacity: 0.45; }
+  50% { stroke-opacity: 1; }
+}
+.pulse-box { animation: pulseRing 2.6s ease-in-out infinite; }
 
-            0%,
-            100% {
-                opacity: 0.35;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: 0.85;
-                transform: scale(1.04);
-            }
-        }
-
-        .pulse-box {
-            animation: pulseRing 2.8s ease-in-out infinite;
-        }
 
         /* Scroll Reveal Animation */
         .reveal {
@@ -234,49 +223,48 @@
                         </div>
 
                         <!-- Interactive Animated SVG Pipeline -->
-                        <svg viewBox="0 0 380 270" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Animated Flow Lines -->
-                            <path d="M 190 66 L 190 98" stroke="#3B82F6" stroke-width="2.5" class="flow-line" />
-                            <path d="M 190 168 L 190 200" stroke="#10B981" stroke-width="2.5" class="flow-line" />
-                            <!-- Validation Feedback Loop Arc -->
-                            <path d="M 295 133 C 345 133, 345 182, 295 182" stroke="#F59E0B" stroke-width="2"
-                                class="flow-line" />
-                            <text x="348" y="161" fill="#F59E0B" font-size="9" font-family="JetBrains Mono"
-                                text-anchor="middle" transform="rotate(90 348 161)">VERIFY</text>
+<svg viewBox="0 0 400 270" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Small arrowheads -->
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#F59E0B" />
+    </marker>
+  </defs>
 
-                            <!-- Node 1: Chaotic Input -->
-                            <rect x="45" y="10" width="290" height="56" rx="12"
-                                class="fill-slate-100 dark:fill-slate-800/90 stroke-slate-300 dark:stroke-slate-700"
-                                stroke-width="1.5" />
-                            <circle cx="72" cy="38" r="10" fill="#EF4444" fill-opacity="0.18" />
-                            <circle cx="72" cy="38" r="4" fill="#EF4444" />
-                            <text x="94" y="34" class="fill-slate-900 dark:fill-white" font-size="12" font-weight="600"
-                                font-family="Inter">Chaotic Human Input</text>
-                            <text x="94" y="51" class="fill-slate-500 dark:fill-slate-400" font-size="10"
-                                font-family="JetBrains Mono">Voice, messy text, edge cases</text>
+  <!-- Animated Flow Lines (Top -> Middle -> Bottom) -->
+  <path d="M 170 66 L 170 98" stroke="#3B82F6" stroke-width="2.5" class="flow-line" />
+  <path d="M 170 168 L 170 200" stroke="#10B981" stroke-width="2.5" class="flow-line" />
 
-                            <!-- Node 2: AI Normalization Layer -->
-                            <rect x="45" y="98" width="250" height="70" rx="12"
-                                class="fill-blue-50 dark:fill-blue-950/70 stroke-blue-400 dark:stroke-blue-500 pulse-box"
-                                stroke-width="1.5" />
-                            <circle cx="72" cy="133" r="10" fill="#3B82F6" fill-opacity="0.2" />
-                            <circle cx="72" cy="133" r="4" fill="#3B82F6" />
-                            <text x="94" y="128" class="fill-blue-800 dark:fill-blue-200" font-size="12"
-                                font-weight="700" font-family="Inter">AI Normalization Layer</text>
-                            <text x="94" y="146" class="fill-blue-600 dark:fill-blue-400" font-size="10"
-                                font-family="JetBrains Mono">RAG • Guardrails • Intent</text>
+  <!-- Verification Feedback Loop (Bottom box right edge -> Middle box right edge) -->
+  <path d="M 335 229 C 372 229, 372 133, 299 133"
+        stroke="#F59E0B"
+        stroke-width="2"
+        marker-end="url(#arrow-orange)"
+        class="flow-line" />
+    <text x="382" y="182" fill="#F59E0B" font-size="9" font-family="JetBrains Mono" text-anchor="middle" transform="rotate(-90 382 182)">VERIFY</text>
 
-                            <!-- Node 3: Deterministic Core -->
-                            <rect x="45" y="200" width="290" height="58" rx="12"
-                                class="fill-emerald-50 dark:fill-emerald-950/60 stroke-emerald-400 dark:stroke-emerald-500"
-                                stroke-width="1.5" />
-                            <circle cx="72" cy="229" r="10" fill="#10B981" fill-opacity="0.2" />
-                            <circle cx="72" cy="229" r="4" fill="#10B981" />
-                            <text x="94" y="225" class="fill-emerald-800 dark:fill-emerald-200" font-size="12"
-                                font-weight="700" font-family="Inter">Deterministic Core Engine</text>
-                            <text x="94" y="242" class="fill-emerald-600 dark:fill-emerald-400" font-size="10"
-                                font-family="JetBrains Mono">Predictable, auditable execution</text>
-                        </svg>
+  <!-- Node 1: Chaotic Input -->
+  <rect x="45" y="10" width="290" height="56" rx="12" class="fill-slate-100 dark:fill-slate-800/90 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5" />
+  <circle cx="72" cy="38" r="10" fill="#EF4444" fill-opacity="0.18" />
+  <circle cx="72" cy="38" r="4" fill="#EF4444" />
+  <text x="94" y="34" class="fill-slate-900 dark:fill-white" font-size="12" font-weight="600" font-family="Inter">Chaotic Human Input</text>
+  <text x="94" y="51" class="fill-slate-500 dark:fill-slate-400" font-size="10" font-family="JetBrains Mono">Voice, messy text, edge cases</text>
+
+  <!-- Node 2: AI Normalization Layer (centered cleanly on x=170) -->
+  <rect x="45" y="98" width="250" height="70" rx="12" class="fill-blue-50 dark:fill-blue-950/70 stroke-blue-400 dark:stroke-blue-500 pulse-box" stroke-width="1.5" />
+  <circle cx="72" cy="133" r="10" fill="#3B82F6" fill-opacity="0.2" />
+  <circle cx="72" cy="133" r="4" fill="#3B82F6" />
+  <text x="94" y="128" class="fill-blue-800 dark:fill-blue-200" font-size="12" font-weight="700" font-family="Inter">AI Normalization Layer</text>
+  <text x="94" y="146" class="fill-blue-600 dark:fill-blue-400" font-size="10" font-family="JetBrains Mono">RAG • Guardrails • Intent</text>
+
+  <!-- Node 3: Deterministic Core -->
+  <rect x="45" y="200" width="290" height="58" rx="12" class="fill-emerald-50 dark:fill-emerald-950/60 stroke-emerald-400 dark:stroke-emerald-500" stroke-width="1.5" />
+  <circle cx="72" cy="229" r="10" fill="#10B981" fill-opacity="0.2" />
+  <circle cx="72" cy="229" r="4" fill="#10B981" />
+  <text x="94" y="225" class="fill-emerald-800 dark:fill-emerald-200" font-size="12" font-weight="700" font-family="Inter">Deterministic Core Engine</text>
+  <text x="94" y="242" class="fill-emerald-600 dark:fill-emerald-400" font-size="10" font-family="JetBrains Mono">Predictable, auditable execution</text>
+</svg>
+
                     </div>
                 </div>
 
